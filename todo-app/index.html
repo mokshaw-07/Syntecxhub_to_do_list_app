@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern To-Do App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="title-wrap">
+        <h1>To‑Do</h1>
+        <p class="subtitle">Clean. Simple. Productive.</p>
+      </div>
+      <div class="controls">
+        <label class="theme-toggle" title="Toggle dark mode">
+          <input id="theme-toggle" type="checkbox" aria-label="Toggle dark mode" />
+          <span class="toggle-ball">🌙</span>
+        </label>
+      </div>
+    </header>
+
+    <section class="add-section">
+      <form id="task-form" autocomplete="off">
+        <input id="task-input" name="task" type="text" placeholder="Add a new task..." aria-label="Task name" />
+        <select id="priority-select" aria-label="Priority">
+          <option value="high">High ⚠️</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <input id="due-date" type="date" aria-label="Due date" />
+        <button id="add-btn" type="submit" aria-label="Add task">➕</button>
+      </form>
+
+      <div class="search-filter">
+        <input id="search-input" type="search" placeholder="Search tasks..." aria-label="Search tasks" />
+        <div class="filters" role="tablist" aria-label="Filter tasks">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="active">Active</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+        <div class="sort-wrap">
+          <label for="sort-select" class="visually-hidden">Sort</label>
+          <select id="sort-select" aria-label="Sort tasks">
+            <option value="default">Sort: Default</option>
+            <option value="due">Sort: Due Date</option>
+            <option value="priority">Sort: Priority</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="list-wrap">
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+    </section>
+
+    <footer class="app-footer">
+      <div class="counts">
+        <span id="count-total">0</span> total · <span id="count-active">0</span> active · <span id="count-completed">0</span> completed
+      </div>
+      <div class="footer-actions">
+        <button id="export-btn">Export</button>
+        <button id="import-btn">Import</button>
+        <input id="import-file" type="file" accept="application/json" style="display:none" aria-hidden="true" />
+        <button id="clear-completed" class="danger">Clear Completed</button>
+        <button id="clear-all" class="danger">Clear All</button>
+      </div>
+    </footer>
+
+    <!-- Confirmation Modal -->
+    <div id="confirm-modal" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <p id="confirm-text">Are you sure?</p>
+        <div class="modal-actions">
+          <button id="confirm-cancel">Cancel</button>
+          <button id="confirm-ok" class="danger">Yes</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <!-- Toast area for undo notifications -->
+  <div id="toast" class="toast" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
